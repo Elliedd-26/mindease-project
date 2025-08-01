@@ -1,0 +1,33 @@
+doctype html
+html(lang='en')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title #{title} - MindEase
+    link(href='https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap', rel='stylesheet')
+    link(rel='stylesheet', href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css')
+    link(rel='stylesheet', href='/css/styles.css')
+  body
+    .container
+      header
+        a(href='/')
+          .logo-container
+            i.fas.fa-leaf.logo-icon
+            span.logo-text MindEase
+        nav
+          a(href='#') About
+          a(href='#') History
+          a(href='#') Settings
+      
+      main
+        block content
+      
+      footer
+        .footer-content
+          .footer-logo
+            i.fas.fa-leaf
+            span MindEase
+          p © 2025 MindEase - Find your inner peace
+
+    block scripts
+      script(src='/js/script.js')

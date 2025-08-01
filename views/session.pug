@@ -1,0 +1,103 @@
+extends layout
+
+block content
+  // Setup Section
+  section.hero-section.session#setup-section
+    .session-content
+      h1 Set Up Your Personalized Meditation
+      
+      .input-group
+        label(for='mood-input') How are you feeling right now?
+        input#mood-input(type='text', maxlength='50', placeholder='e.g., stressed about work, feeling anxious, need to relax...')
+        .char-counter
+          span#char-count 0
+          | /50
+      
+      .timer-options
+        button.timer(data-time='3') 3s(test)
+        button.timer.selected(data-time='5') 5 min
+        button.timer(data-time='10') 10 min
+        button.timer(data-time='20') 20 min
+      
+      button.cta-button#create-session-btn(disabled) Create My Session
+      a.back-button(href='/') Back Home
+
+  // Loading Section
+  section.hero-section.loading#loading-section(style='display: none;')
+    .loading-content
+      .loading-spinner
+        i.fas.fa-om.spinning
+      h2 Creating your personalized meditation...
+      p We're crafting a unique experience just for you
+      .progress-bar
+        .progress-fill
+
+  // Meditation Session
+  section.hero-section.meditation#meditation-section(style='display: none;')
+    .meditation-content
+      .session-header
+        h2#session-title Your Meditation Session
+        .session-info
+          span#session-mood
+          |  • 
+          span#session-duration
+          |  minutes
+      
+      // Sound Selection
+      .sound-selection#sound-selection
+        h3
+          i.fas.fa-music
+          |  Choose your background sound:
+        #sound-options.sound-grid
+          // Dynamic sound options will be loaded here
+      
+      // Audio Player
+      .audio-player#audio-player(style='display: none;')
+        audio#meditation-audio(preload='none')
+          | Your browser does not support the audio element.
+        .player-controls
+          button#play-pause-btn.control-btn
+            i#play-icon.fas.fa-play
+          .volume-control
+            i.fas.fa-volume-down
+            input#volume-slider(type='range', min='0', max='100', value='70')
+            i.fas.fa-volume-up
+      
+      // Timer
+      .timer-display
+        .timer-circle
+          .timer-text
+            span#time-display 00:00
+            span.timer-label remaining
+        button#start-meditation-btn.cta-button
+          i.fas.fa-play
+          |  Start Meditation
+      
+      // Meditation Guide
+      .meditation-guide
+        h3
+          i.fas.fa-scroll
+          |  Your Personalized Guide
+        #guide-content.guide-text
+          // Generated meditation guide will be displayed here
+      
+      button.back-button#new-session-btn New Session
+
+  // Complete Section
+  section.hero-section.complete#complete-section(style='display: none;')
+    .complete-content
+      h2.complete-title Meditation Complete!
+      .complete-icon
+        i.fas.fa-heart
+      p.complete-message Well done! You've taken an important step for your wellbeing.
+      a.cta-button(href='/') Back Home
+
+  // Confirmation Modal
+  #quit-modal.modal(style='display: none;')
+    .modal-content
+      h2 Almost there, are you sure to quit now?
+      .modal-icon
+        i.fas.fa-meditation
+      .modal-buttons
+        button#keep-working.cta-button I will Keep Going →
+        button#quit-anyway.back-button I still Want to Quit
